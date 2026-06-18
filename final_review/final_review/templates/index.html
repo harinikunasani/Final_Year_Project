@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Bus Monitoring Dashboard</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="dashboard-card">
+
+        <h1>Aditya University Smart Bus Login & Logout Monitoring System</h1>
+
+        <!-- Button Row -->
+        <div class="button-group">
+
+            <button onclick="triggerImage()" class="btn btn-primary">
+                Upload Image
+            </button>
+
+            <button onclick="triggerVideo()" class="btn btn-primary">
+                Upload Video
+            </button>
+
+            <button onclick="enableCameraMode()" class="btn btn-primary">
+                Camera
+            </button>
+
+            <button onclick="predict()" class="btn btn-success">
+                Predict
+            </button>
+
+        </div>
+
+        <!-- Camera Controls -->
+        <div id="cameraControls" class="camera-controls hidden">
+            <button id="startBtn" onclick="startCamera()" class="btn btn-primary">
+                Start Camera
+            </button>
+
+            <button id="stopBtn" onclick="stopCamera()" class="btn btn-danger hidden">
+                Stop Camera
+            </button>
+        </div>
+
+        <!-- Hidden Inputs -->
+        <input type="file" id="imageInput" accept="image/*" hidden>
+        <input type="file" id="videoInput" accept="video/*" hidden>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="result-section hidden">
+
+            <h2>Detection Result</h2>
+
+            <img id="resultImage" class="result-image">
+
+            <div id="details" class="result-details"></div>
+
+        <div class="download-section">
+
+            <select id="sheetSelect" class="custom-select">
+                <option value="Login">Login Sheet</option>
+                <option value="Logout">Logout Sheet</option>
+            </select>
+
+            <button onclick="viewSheet()" class="btn btn-success">
+                View
+            </button>
+
+        </div>
+
+
+        </div>
+
+        <!-- Predict Another File Button -->
+        <button id="resetBtn"
+                onclick="resetPage()"
+                class="btn btn-primary reset-btn hidden">
+            Predict Another File
+        </button>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

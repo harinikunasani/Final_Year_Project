@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ sheet_name }} - View</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="dashboard-card">
+
+        <h2 class="sheet-title">{{ sheet_name }} Sheet</h2>
+
+        <!-- FILTER SECTION -->
+        <div class="filter-section">
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search Bus Number..."
+                   onkeyup="filterTable()">
+
+            <input type="date"
+                   id="dateFilter"
+                   onchange="filterTable()">
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-wrapper">
+            {{ table|safe }}
+        </div>
+
+        <!-- Buttons Row -->
+        <div class="view-buttons">
+
+            <a href="/download_sheet/{{ sheet_name }}"
+               class="btn btn-primary">
+                Download This Sheet
+            </a>
+
+            <button onclick="goBack()" class="btn btn-success">
+                Back to Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function goBack() {
+    if (document.referrer) {
+        history.back();
+    } else {
+        window.location.href = "/";
+    }
+}
+
+function filterTable() {
+
+    let searchValue = document.getElementById("searchInput").value.toUpperCase();
+    let dateValue = document.getElementById("dateFilter").value;
+
+    let table = document.querySelector(".table-style");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+
+        let row = rows[i];
+        let cells = row.getElementsByTagName("td");
+
+        if (cells.length > 0) {
+
+            let dateCell = cells[0].innerText;
+            let busCell = cells[1].innerText.toUpperCase();
+
+            let dateMatch = !dateValue || dateCell.includes(dateValue);
+            let busMatch = busCell.includes(searchValue);
+
+            if (dateMatch && busMatch) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>

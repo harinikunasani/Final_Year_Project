@@ -1,0 +1,243 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wrapper {
+    width: 95%;
+    max-width: 1000px;
+}
+
+.dashboard-card {
+    background: #f4f4f4;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.5);
+}
+
+.dashboard-card h1 {
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 28px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #2d9cdb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2389c9;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #1f8a4d;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+/* Camera Section */
+.camera-controls {
+    margin-bottom: 20px;
+}
+
+/* Result Section */
+.result-section {
+    margin-top: 30px;
+}
+
+.result-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+    margin-top: 20px;
+    border-radius: 15px;
+}
+
+.result-details {
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+/* Download */
+.download-section {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.custom-select {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-weight: 500;
+}
+
+/* Utility */
+.hidden {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .dashboard-card {
+        padding: 25px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .download-section {
+        flex-direction: column;
+    }
+}
+.dashboard-card {
+    position: relative;
+}
+
+.reset-btn {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+}
+
+/* ================= VIEW SHEET PAGE ================= */
+
+.sheet-title {
+    margin-bottom: 20px;
+}
+
+/* Center Table */
+.table-wrapper {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+/* Table Styling */
+.table-style {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 14px;
+    min-width: 600px;
+}
+
+/* Header */
+.table-style thead {
+    background: linear-gradient(135deg, #2d9cdb, #27ae60);
+    color: white;
+}
+
+.table-style th {
+    padding: 12px;
+    text-align: center;
+}
+
+/* Body */
+.table-style td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+/* Zebra rows */
+.table-style tbody tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+/* Hover effect */
+.table-style tbody tr:hover {
+    background-color: #e6f7ff;
+}
+
+/* Back button spacing */
+.back-btn-container {
+    margin-top: 25px;
+}
+
+/* Responsive table font */
+@media (max-width: 768px) {
+    .table-style {
+        font-size: 12px;
+    }
+}
+.view-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+/* ===== FILTER SECTION ===== */
+.filter-section {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-section input {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}

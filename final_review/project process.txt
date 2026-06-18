@@ -1,0 +1,8 @@
+cd ..(3 times)
+cd final_review
+cd final_review
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+.\venv\Scripts\Activate.ps1 
+cd final_review
+python app.py 
+Then click on the link like example Running on http://127.0.0.1:5000 to follow link

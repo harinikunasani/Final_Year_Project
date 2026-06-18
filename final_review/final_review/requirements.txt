@@ -1,0 +1,12 @@
+flask
+ultralytics
+torch
+torchvision
+torchaudio
+easyocr
+opencv-python
+pandas
+openpyxl
+numpy
+Pillow
+tqdm
